@@ -129,3 +129,15 @@
   .partnershipCopy .intro { font-size: 14px; }
 }
 @media (min-width: 900px) and (max-width: 1199px) { .threeColumns { gap: 16px; } .researchCard { padding: 18px; gap: 12px; } }
+
+/* Events: placeholder for events without a cover image, and empty state */
+.eventPlaceholder { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, #e7f3ff, #d4e8fb); color: #6aa6e8; }
+.eventsEmpty { display: flex; align-items: center; gap: 24px; padding: 32px; border: 1px dashed #cbdff5; border-radius: 16px; background: #f7fbff; }
+.eventsEmpty > div { flex: 1; min-width: 0; }
+.eventsEmpty h3 { margin: 0 0 6px; font-size: 20px; font-weight: 750; letter-spacing: -.02em; color: var(--heading); }
+.eventsEmpty p { margin: 0; color: var(--body); font-size: 15px; line-height: 1.6; }
+.eventsEmptyIcon { flex-shrink: 0; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: #e7f3ff; color: var(--accent); }
+@media (max-width: 639px) { .eventsEmpty { flex-direction: column; align-items: flex-start; padding: 24px; gap: 16px; } }
+:global(.dark) .eventPlaceholder { background: linear-gradient(135deg, #0f1e35, #132a4a); color: #4d7fb8; }
+:global(.dark) .eventsEmpty { background: #0a1629; border-color: #2b4a70; }
+:global(.dark) .eventsEmptyIcon { background: #102b4b; color: #80c2ff; }

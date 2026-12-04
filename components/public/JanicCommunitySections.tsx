@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cpu, FlaskConical, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Cpu, FlaskConical, MapPin, Users } from "lucide-react";
 import { JanicCta } from "./JanicCta";
 import styles from "./JanicCommunitySections.module.css";
 
@@ -15,13 +15,16 @@ const researchFallbacks: ResearchItem[] = [
   { title: "Student-Led Innovations", abstract: "Empowering the next generation of researchers to push academic boundaries into the real world.", slug: "student-innovations" },
   { title: "Digital Future Transformation", abstract: "Strategic research into AI, Blockchain, and the impact of the 4th Industrial Revolution.", slug: "digital-transformation" },
 ];
-const eventFallbacks: EventItem[] = [
-  { title: "JANIC Innovation Summit 2024", slug: "janic-innovation-summit-2024", date: "2024-10-18T09:00:00+03:00", location: "Main Campus Auditorium" },
-  { title: "Cybersecurity Challenge 4.0", slug: "cybersecurity-challenge-4", date: "2024-11-04T09:00:00+03:00", location: "Tech Lab B-02" },
-  { title: "AI Workshop for Developers", slug: "ai-workshop-for-developers", date: "2024-12-15T09:00:00+03:00", location: "Hybrid / Online" },
-];
-const eventImages = ["/images/event-summit.jpg", "/images/event-cyber.jpg", "/images/event-workshop.jpg"];
 const researchIcons = [FlaskConical, Users, Cpu];
+
+/** Event cover image; shows a neutral calendar placeholder when there is no image or it fails to load. */
+function EventCover({ src, alt }: { src: string | null; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return <span className={styles.eventPlaceholder} aria-hidden="true"><CalendarDays size={40} strokeWidth={1.5} /></span>;
+  }
+  return <Image src={src} alt={alt} fill sizes="(max-width: 639px) 100vw, (max-width: 899px) 50vw, 33vw" className={styles.image} onError={() => setFailed(true)} />;
+}
 
 export function JanicCommunitySections({ research, events }: CommunityProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -41,7 +44,8 @@ export function JanicCommunitySections({ research, events }: CommunityProps) {
   }, []);
 
   const papers = research.length ? research.slice(0, 3) : researchFallbacks;
-  const upcoming = events.length ? events.slice(0, 3) : eventFallbacks;
+  // Only real, published, upcoming events from the database — no placeholder events.
+  const upcoming = events.slice(0, 3);
 
   return (
     <div ref={rootRef} className={styles.root}>
@@ -79,16 +83,26 @@ export function JanicCommunitySections({ research, events }: CommunityProps) {
             <div><p className={styles.eyebrow}>Community Hub</p><h2 id="janic-events-title">Upcoming Events</h2></div>
             <Link href="/events" className={styles.textLink}>See All Events <ArrowRight size={18} aria-hidden="true" /></Link>
           </header>
+          {upcoming.length === 0 ? (
+            <div data-community-reveal className={styles.eventsEmpty}>
+              <span className={styles.eventsEmptyIcon}><CalendarDays size={26} strokeWidth={1.7} aria-hidden="true" /></span>
+              <div>
+                <h3>No upcoming events right now</h3>
+                <p>New workshops, summits and challenges will appear here as soon as they are scheduled.</p>
+              </div>
+              <Link href="/events" className={`${styles.button} ${styles.outline}`}>Browse past events <ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          ) : (
           <div className={styles.threeColumns}>
             {upcoming.map((event, index) => {
               const date = new Date(event.date);
               const day = new Intl.DateTimeFormat("en", { day: "2-digit", timeZone: "Africa/Mogadishu" }).format(date);
               const month = new Intl.DateTimeFormat("en", { month: "short", timeZone: "Africa/Mogadishu" }).format(date).toUpperCase();
-              const cover = event.coverImage && (event.coverImage.startsWith("/") || event.coverImage.startsWith("http")) ? event.coverImage : eventImages[index % eventImages.length];
+              const cover = event.coverImage && (event.coverImage.startsWith("/") || event.coverImage.startsWith("http")) ? event.coverImage : null;
               return <div key={event.slug} data-community-reveal style={{ transitionDelay: `${index * 120}ms` }}>
                 <Link href={`/events/${event.slug}`} className={styles.eventCard}>
                   <div className={styles.eventImage}>
-                    <Image src={cover} alt={event.title} fill sizes="(max-width: 639px) 100vw, (max-width: 899px) 50vw, 33vw" className={styles.image} />
+                    <EventCover src={cover} alt={event.title} />
                     <time dateTime={event.date} className={styles.dateBadge}><strong>{day}</strong><span>{month}</span></time>
                   </div>
                   <h3>{event.title}</h3>
@@ -98,6 +112,7 @@ export function JanicCommunitySections({ research, events }: CommunityProps) {
               </div>;
             })}
           </div>
+          )}
         </div>
       </section>
 

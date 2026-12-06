@@ -44,3 +44,4 @@ next-env.d.ts
 
 # JetBrains IDE
 .idea/
+public/uploads/

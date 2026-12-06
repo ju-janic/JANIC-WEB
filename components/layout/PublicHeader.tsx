@@ -56,7 +56,6 @@ export const defaultNavStructure: NavItem[] = [
     href: "/projects",
     subLinks: [
       { name: "Featured Projects", href: "/projects" },
-      { name: "Project Members & Teams", href: "/project-members" },
       { name: "Submit Innovation", href: "/submit-innovation" },
     ],
   },
@@ -304,13 +303,6 @@ export function PublicHeader({ currentUser }: PublicHeaderProps) {
       return (
         pathname === "/projects" ||
         (pathname.startsWith("/projects/") && !pathname.includes("/members"))
-      );
-    }
-    if (href === "/project-members") {
-      return (
-        pathname === "/project-members" ||
-        pathname.startsWith("/project-members") ||
-        pathname === "/projects/members"
       );
     }
     return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));

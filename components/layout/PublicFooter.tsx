@@ -65,9 +65,6 @@ export async function PublicFooter() {
                 <Link href="/projects" className="text-slate-400 hover:text-white transition">Projects & Innovations</Link>
               </li>
               <li>
-                <Link href="/project-members" className="text-slate-400 hover:text-white transition">Project Members & Teams</Link>
-              </li>
-              <li>
                 <a href="https://juictgirls.org/" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition inline-flex items-center gap-1">
                   Jazeera ICT Girls Hub ↗
                 </a>

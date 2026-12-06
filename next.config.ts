@@ -10,13 +10,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/gallery", destination: "/posts", permanent: true },
-      { source: "/project-member", destination: "/project-members", permanent: false },
     ];
   },
   async rewrites() {
     return [
-      { source: "/project-member", destination: "/project-members" },
-      { source: "/project%20member", destination: "/project-members" },
     ];
   },
   images: {

@@ -53,6 +53,7 @@ const allNavGroups: { label: string; items: NavItem[] }[] = [
     items: [
       { title: "Projects", href: "/admin/projects", icon: FolderGit2, capability: "projects:read" },
       { title: "Hubs & Programmes", href: "/admin/hubs", icon: Layers },
+      { title: "Internships", href: "/admin/internships", icon: Briefcase },
       { title: "Training", href: "/admin/training", icon: GraduationCap, capability: "training:read" },
       { title: "Research", href: "/admin/research", icon: FlaskConical, capability: "research:read" },
       { title: "Events", href: "/admin/events", icon: Calendar, capability: "events:read" },

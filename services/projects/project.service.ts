@@ -50,6 +50,7 @@ export class ProjectService {
     category: string;
     status?: ContentStatus;
     isFeatured?: boolean;
+    projectType?: "GRADUATED" | "INNOVATION";
     heroImage?: string | null;
     demoUrl?: string | null;
     videoUrl?: string | null;
@@ -83,6 +84,7 @@ export class ProjectService {
 
     const createInput: Prisma.ProjectCreateInput = {
       title: data.title,
+      projectType: data.projectType,
       slug,
       summary: data.summary,
       problem: data.problem,
@@ -154,6 +156,7 @@ export class ProjectService {
       category?: string;
       status?: ContentStatus;
       isFeatured?: boolean;
+      projectType?: "GRADUATED" | "INNOVATION";
       heroImage?: string | null;
       demoUrl?: string | null;
       videoUrl?: string | null;

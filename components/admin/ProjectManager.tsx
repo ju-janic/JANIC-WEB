@@ -114,6 +114,7 @@ export interface ProjectItem {
   outcomes?: string | null;
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   isFeatured: boolean;
+  projectType?: "GRADUATED" | "INNOVATION";
   heroImage?: string | null;
   demoUrl?: string | null;
   videoUrl?: string | null;
@@ -241,6 +242,7 @@ export function ProjectManager({
   const [projectSettings, setProjectSettings] = useState({
     status: "PUBLISHED" as "DRAFT" | "PUBLISHED" | "ARCHIVED",
     isFeatured: false,
+    projectType: "INNOVATION" as "GRADUATED" | "INNOVATION",
     order: 0,
   });
 
@@ -306,6 +308,7 @@ export function ProjectManager({
     setProjectSettings({
       status: "PUBLISHED",
       isFeatured: false,
+      projectType: "INNOVATION",
       order: projects.length + 1,
     });
     setFormError(null);
@@ -412,6 +415,7 @@ export function ProjectManager({
     setProjectSettings({
       status: p.status,
       isFeatured: p.isFeatured,
+      projectType: p.projectType || "INNOVATION",
       order: p.order || 0,
     });
 
@@ -581,6 +585,7 @@ export function ProjectManager({
         galleryImages: projectMedia.galleryImages.filter((img) => img && img.trim().length > 0),
         status: projectSettings.status,
         isFeatured: projectSettings.isFeatured,
+        projectType: projectSettings.projectType,
         order: Number(projectDetails.order) || 0,
         members: validMembers.map((m) => ({
           id: m.id,
@@ -999,6 +1004,11 @@ export function ProjectManager({
                       <span className="px-2.5 py-1 rounded-lg bg-muted dark:bg-slate-800 text-muted-foreground dark:text-slate-300 text-xs font-semibold whitespace-nowrap inline-block">
                         {p.category}
                       </span>
+                      {p.projectType === "GRADUATED" && (
+                        <span className="ml-1.5 px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase inline-block">
+                          Graduated
+                        </span>
+                      )}
                     </td>
 
                     {/* Team Members */}
@@ -2098,6 +2108,25 @@ export function ProjectManager({
                             className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:outline-none"
                           />
                         </div>
+                      </div>
+
+                      <div className="pt-2">
+                        <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                          Project Type
+                        </label>
+                        <select
+                          value={projectSettings.projectType}
+                          onChange={(e) =>
+                            setProjectSettings({
+                              ...projectSettings,
+                              projectType: e.target.value as "GRADUATED" | "INNOVATION",
+                            })
+                          }
+                          className="w-full px-3 py-2.5 bg-slate-50/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0875D1] dark:focus:ring-sky-500 cursor-pointer"
+                        >
+                          <option value="INNOVATION">Innovation Project</option>
+                          <option value="GRADUATED">Graduated Project</option>
+                        </select>
                       </div>
 
                       <label className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer pt-2">

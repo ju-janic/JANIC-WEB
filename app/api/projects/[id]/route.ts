@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { ProjectService } from "@/services/projects/project.service";
 import { requireAuth } from "@/lib/permissions/roles";
-import { ContentStatus } from "@prisma/client";
+import { ContentStatus, ProjectType } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 
 const memberItemSchema = z.object({
@@ -30,6 +30,7 @@ const projectUpdateSchema = z.object({
   outcomes: z.string().optional().nullable(),
   status: z.nativeEnum(ContentStatus).optional(),
   isFeatured: z.boolean().optional(),
+  projectType: z.nativeEnum(ProjectType).optional(),
   heroImage: z.string().optional().nullable(),
   demoUrl: z.string().optional().nullable(),
   videoUrl: z.string().optional().nullable(),

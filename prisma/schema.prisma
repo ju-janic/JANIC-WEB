@@ -1046,3 +1046,46 @@ enum ProjectType {
   GRADUATED
   INNOVATION
 }
+
+model Internship {
+  id           String                  @id @default(cuid())
+  title        String
+  slug         String                  @unique
+  organization String
+  location     String                  @default("Mogadishu")
+  mode         String                  @default("On-site")
+  duration     String
+  deadline     String
+  department   String?
+  description  String                  @db.Text
+  requirements String?                 @db.Text
+  isActive     Boolean                 @default(true)
+  order        Int                     @default(0)
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  applications InternshipApplication[]
+
+  @@index([isActive, order])
+}
+
+model InternshipApplication {
+  id           String      @id @default(cuid())
+  internshipId String?
+  internship   Internship? @relation(fields: [internshipId], references: [id], onDelete: SetNull)
+  fullName     String
+  email        String
+  phone        String
+  university   String      @default("Jazeera University")
+  department   String?
+  yearOfStudy  String?
+  skills       String?     @db.Text
+  motivation   String      @db.Text
+  cvUrl        String?
+  status       String      @default("NEW")
+  notes        String?     @db.Text
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([internshipId])
+  @@index([status, createdAt])
+}

@@ -16,7 +16,6 @@ import {
   Layers,
   ArrowRight,
   CheckCircle2,
-  Clock,
 } from "lucide-react";
 
 import { HubRepository } from "@/repositories/hub.repository";
@@ -24,7 +23,7 @@ import { HubRepository } from "@/repositories/hub.repository";
 export const metadata = {
   title: "Hubs & Programmes | JANIC",
   description:
-    "Explore the 12 specialized innovation hubs and programmes at Jazeera Nexus Innovation Center.",
+    "Explore the innovation hubs and programmes at Jazeera Nexus Innovation Center.",
 };
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -76,109 +75,6 @@ const defaultHubs: HubItem[] = [
     link: "https://juictgirls.org/",
     tags: ["Mentorship", "Coding", "Leadership"],
   },
-  {
-    id: "ai-hub",
-    name: "JANIC AI Hub",
-    category: "Artificial Intelligence",
-    description:
-      "Artificial intelligence, applied machine learning, localized AI applications, and ethical, responsible AI practices.",
-    icon: Cpu,
-    status: "Upcoming",
-    tags: ["Machine Learning", "NLP", "Responsible AI"],
-  },
-  {
-    id: "cybersecurity-hub",
-    name: "JANIC Cybersecurity Hub",
-    category: "Security & Resilience",
-    description:
-      "Cyber awareness, secure software development lifecycle, hands-on security labs, and institutional digital resilience.",
-    icon: ShieldCheck,
-    status: "Upcoming",
-    tags: ["SecOps", "Penetration Testing", "Digital Defense"],
-  },
-  {
-    id: "software-lab",
-    name: "JANIC Software & App Lab",
-    category: "Application Engineering",
-    description:
-      "Modern web, native mobile, cross-platform desktop, and institutional enterprise software application development.",
-    icon: Smartphone,
-    status: "Active",
-    tags: ["Next.js", "Mobile Apps", "Full Stack"],
-  },
-  {
-    id: "data-science-hub",
-    name: "JANIC Data Science Hub",
-    category: "Analytics & Insights",
-    description:
-      "Data analysis, interactive visualization, predictive modeling, and evidence-based problem-solving for Somali socio-economics.",
-    icon: BarChart3,
-    status: "Upcoming",
-    tags: ["Data Analytics", "BI Dashboards", "Big Data"],
-  },
-  {
-    id: "cloud-emerging-hub",
-    name: "JANIC Cloud & Emerging Technology Hub",
-    category: "Next-Gen Tech",
-    description:
-      "Cloud native infrastructure, distributed systems, blockchain exploration, Internet of Things (IoT), and smart devices.",
-    icon: Cloud,
-    status: "Upcoming",
-    tags: ["Cloud Computing", "IoT Hardware", "Smart Sensors"],
-  },
-  {
-    id: "research-solutions-hub",
-    name: "JANIC Research & Digital Solutions Hub",
-    category: "Applied Research",
-    description:
-      "Faculty and student applied research papers, experimental research prototypes, and technology-supported solutions.",
-    icon: FlaskConical,
-    status: "Active",
-    link: "/research",
-    tags: ["Peer-Reviewed Papers", "Prototypes", "Publications"],
-  },
-  {
-    id: "startup-hub",
-    name: "JANIC Entrepreneurship & Startup Hub",
-    category: "Commercialization",
-    description:
-      "Business model design, lean canvas validation, pitch deck coaching, venture readiness, and incubation support.",
-    icon: Rocket,
-    status: "Upcoming",
-    tags: ["Business Modeling", "Pitching", "Incubation"],
-  },
-  {
-    id: "industry-partnerships-hub",
-    name: "JANIC Industry & Partnerships Hub",
-    category: "Ecosystem Engagement",
-    description:
-      "Industry engagement, corporate problem statements, professional executive mentorship, student internships, and collaborative pilots.",
-    icon: Building2,
-    status: "Active",
-    link: "/partnerships",
-    tags: ["Internships", "Corporate Pilots", "Sponsorships"],
-  },
-  {
-    id: "community-tech-hub",
-    name: "JANIC Community Technology Hub",
-    category: "Civic Impact",
-    description:
-      "Grassroots technology initiatives, civic tech tools, and digital solutions addressing community and regional municipal needs.",
-    icon: Users,
-    status: "Active",
-    link: "/community-services",
-    tags: ["Civic Tech", "Public Sector", "Community Services"],
-  },
-  {
-    id: "digital-transformation-hub",
-    name: "JANIC Digital Transformation Hub",
-    category: "Institutional Innovation",
-    description:
-      "Digital public services, institutional process automation, university digitization, and modernization solutions.",
-    icon: Layers,
-    status: "Upcoming",
-    tags: ["Process Automation", "Digitization", "Enterprise Solutions"],
-  },
 ];
 
 export default async function HubsPage() {
@@ -206,7 +102,7 @@ export default async function HubsPage() {
       <SectionHero
         badge="Centres of Excellence"
         title="Hubs & Programmes"
-        description="Twelve specialized multidisciplinary innovation centres connecting students, researchers, faculty, and industry partners to solve real-world challenges."
+        description="Specialized multidisciplinary innovation centres connecting students, researchers, faculty, and industry partners to solve real-world challenges."
         breadcrumbs={[{ label: "Hubs & Programmes" }]}
       />
 
@@ -225,14 +121,11 @@ export default async function HubsPage() {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 rounded-full">
               <CheckCircle2 className="w-3.5 h-3.5" /> Confirmed Active
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-400 border border-sky-200 dark:border-sky-800 rounded-full">
-              <Clock className="w-3.5 h-3.5" /> Upcoming / In Prep
-            </span>
           </div>
         </div>
 
-        {/* 12 Hubs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {/* Hubs Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 xl:gap-8">
           {displayHubs.map((hub) => {
             const Icon = hub.icon;
             const isExternal = hub.link?.startsWith("http");

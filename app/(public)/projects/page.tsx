@@ -20,12 +20,13 @@ export const dynamic = "force-dynamic";
 export default async function ProjectsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string; year?: string }>;
+  searchParams: Promise<{ category?: string; q?: string; year?: string; type?: string }>;
 }) {
   const resolvedParams = await searchParams;
   const currentCategory = resolvedParams.category || "all";
   const searchQuery = resolvedParams.q || "";
   const currentYear = resolvedParams.year || "all";
+  const currentType = resolvedParams.type === "graduated" ? "graduated" : "innovation";
 
   const [rawProjects, categories] = await Promise.all([
     ProjectService.getPublishedProjects({
@@ -37,15 +38,31 @@ export default async function ProjectsPage({
 
   const isFutureCohort = currentYear === "2027" || currentYear === "2028";
 
+  const graduatedCount = rawProjects.filter((p) => p.projectType === "GRADUATED").length;
+  const innovationCount = rawProjects.length - graduatedCount;
+
+  const typeFiltered = rawProjects.filter(
+    (p) => (p.projectType === "GRADUATED" ? "graduated" : "innovation") === currentType
+  );
+
+  const tabHref = (t: string) => {
+    const params = new URLSearchParams();
+    params.set("type", t);
+    if (currentCategory !== "all") params.set("category", currentCategory);
+    if (searchQuery) params.set("q", searchQuery);
+    if (currentYear !== "all") params.set("year", currentYear);
+    return `/projects?${params.toString()}`;
+  };
+
   // Filter projects by year when a specific active year like 2026 is chosen
   const projects = isFutureCohort
     ? []
     : currentYear !== "all"
-    ? rawProjects.filter((p) => {
+    ? typeFiltered.filter((p) => {
         const d = new Date(p.publishedAt || p.createdAt);
         return d.getFullYear() === parseInt(currentYear, 10);
       })
-    : rawProjects;
+    : typeFiltered;
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-slate-950 overflow-x-clip">
@@ -70,6 +87,26 @@ export default async function ProjectsPage({
                 Explore Student <span className="text-[#0765ff] dark:text-[#80c2ff]">Innovations</span>
               </h2>
             </header>
+
+            <div className="flex flex-wrap gap-2 mb-6">
+              {[
+                { id: "innovation", label: "Innovation Projects", count: innovationCount },
+                { id: "graduated", label: "Graduated Projects", count: graduatedCount },
+              ].map((t) => (
+                <Link
+                  key={t.id}
+                  href={tabHref(t.id)}
+                  scroll={false}
+                  className={`px-5 py-2.5 rounded-full text-sm font-bold transition-colors ${
+                    currentType === t.id
+                      ? "bg-[#0075ff] text-white shadow-md shadow-blue-500/20"
+                      : "bg-white dark:bg-[#0f1e35] text-[#4a5f86] dark:text-slate-300 border border-[#e2edf8] dark:border-[#273b56] hover:text-[#0075ff]"
+                  }`}
+                >
+                  {t.label} <span className="opacity-70">({t.count})</span>
+                </Link>
+              ))}
+            </div>
 
             <ProjectsFilterControls
               categories={categories}

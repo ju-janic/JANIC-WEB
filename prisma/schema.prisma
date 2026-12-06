@@ -70,6 +70,7 @@ model Project {
   innovation   String?              @db.Text
   outcomes     String?              @db.Text
   category     String
+  projectType  ProjectType          @default(INNOVATION)
   status       ContentStatus        @default(DRAFT)
   isFeatured   Boolean              @default(false)
   heroImage    String?
@@ -86,6 +87,7 @@ model Project {
 
   @@index([status, isFeatured])
   @@index([category])
+  @@index([projectType])
   @@index([slug])
 }
 
@@ -1038,4 +1040,9 @@ model GuestConfigAudit {
 
   @@index([eventConfigId, createdAt])
   @@index([actorId, createdAt])
+}
+
+enum ProjectType {
+  GRADUATED
+  INNOVATION
 }

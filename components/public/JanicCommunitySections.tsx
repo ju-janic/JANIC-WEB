@@ -10,11 +10,6 @@ import styles from "./JanicCommunitySections.module.css";
 interface ResearchItem { title: string; abstract: string; slug: string; }
 interface EventItem { title: string; slug: string; date: string; location: string; coverImage?: string | null; }
 interface CommunityProps { research: ResearchItem[]; events: EventItem[]; }
-const researchFallbacks: ResearchItem[] = [
-  { title: "Applied Technological Research", abstract: "Focusing on practical solutions for immediate industrial challenges in the local market.", slug: "applied-technology" },
-  { title: "Student-Led Innovations", abstract: "Empowering the next generation of researchers to push academic boundaries into the real world.", slug: "student-innovations" },
-  { title: "Digital Future Transformation", abstract: "Strategic research into AI, Blockchain, and the impact of the 4th Industrial Revolution.", slug: "digital-transformation" },
-];
 const researchIcons = [FlaskConical, Users, Cpu];
 
 /** Event cover image; shows a neutral calendar placeholder when there is no image or it fails to load. */
@@ -43,7 +38,7 @@ export function JanicCommunitySections({ research, events }: CommunityProps) {
     return () => observer.disconnect();
   }, []);
 
-  const papers = research.length ? research.slice(0, 3) : researchFallbacks;
+  const papers = research.slice(0, 3);
   // Only real, published, upcoming events from the database — no placeholder events.
   const upcoming = events.slice(0, 3);
 
@@ -60,7 +55,12 @@ export function JanicCommunitySections({ research, events }: CommunityProps) {
             <Link href="/research" className={`${styles.button} ${styles.outline}`}>View Publications <ArrowRight size={18} aria-hidden="true" /></Link>
           </header>
           <div className={styles.threeColumns}>
-            {papers.map((paper, index) => {
+            {papers.length === 0 ? (
+              <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "2.5rem 1rem", opacity: 0.8 }}>
+                <p style={{ fontWeight: 700, fontSize: "1.1rem", margin: 0 }}>No researches published yet</p>
+                <p style={{ margin: "0.4rem 0 0", fontSize: "0.9rem" }}>Research papers will appear here once they are published.</p>
+              </div>
+            ) : papers.map((paper, index) => {
               const Icon = researchIcons[index % researchIcons.length];
               return <div key={paper.slug} data-community-reveal className={styles.cardEntrance} style={{ transitionDelay: `${index * 120}ms` }}>
                 <Link href={`/research/${paper.slug}`} className={styles.researchCard}>

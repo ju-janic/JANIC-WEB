@@ -4,6 +4,7 @@ import { SectionHero } from "@/components/layout/SectionHero";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { ResearchService } from "@/services/research/research.service";
 import { ResearchCatalog } from "@/components/research/ResearchCatalog";
+import { BookOpen } from "lucide-react";
 
 export const metadata = {
   title: "Applied Research & Publications | JANIC",
@@ -45,7 +46,21 @@ export default async function ResearchPage() {
             </p>
           </div>
 
-          <ResearchCatalog papers={papers as any} categories={categories} />
+          {papers.length === 0 ? (
+            <div className="py-16 text-center max-w-lg mx-auto">
+              <span className="grid place-items-center w-16 h-16 mx-auto mb-5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0875D1] dark:text-blue-400">
+                <BookOpen className="w-7 h-7" />
+              </span>
+              <h3 className="text-xl font-bold text-[#08245C] dark:text-white">
+                No researches published yet
+              </h3>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                Research papers and publications will appear here once they are published.
+              </p>
+            </div>
+          ) : (
+            <ResearchCatalog papers={papers as any} categories={categories} />
+          )}
         </div>
       </section>
 

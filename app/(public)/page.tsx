@@ -10,6 +10,7 @@ import { JanicPortfolio } from "@/components/public/JanicPortfolio";
 import { TrustedOrganizationsSection } from "@/components/public/TrustedOrganizationsSection";
 import { JanicCta } from "@/components/public/JanicCta";
 import { getSetting } from "@/lib/settings";
+import prisma from "@/lib/db/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,13 @@ export default async function HomePage() {
     ProjectService.getFeaturedProjects(8),
   ]);
 
+  let projectsCount: number | undefined;
+  try {
+    projectsCount = await prisma.project.count({ where: { status: "PUBLISHED" } });
+  } catch {
+    projectsCount = undefined;
+  }
+
   const heroTitle = await getSetting("hero_title", "Innovating Technology. Empowering the Future.");
   const heroSubtitle = await getSetting("hero_subtitle", "JANIC is where ideas become practical digital solutions. Based at Jazeera University, we connect students, faculty, industry, and communities to develop technology, strengthen digital skills, and turn promising ideas into meaningful impact.");
   const savedHeroImage = await getSetting("hero_image", "/images/jazeera.jpeg");
@@ -29,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-slate-950 overflow-x-clip">
-      <JanicHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} badgeValue={heroBadgeValue} badgeLabel={heroBadgeLabel} />
+      <JanicHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} badgeValue={heroBadgeValue} badgeLabel={heroBadgeLabel} projectsCount={projectsCount} />
       <JanicAbout />
 
       <JanicFunctions />

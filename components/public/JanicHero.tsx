@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Building2, CalendarDays, FileText, Layers, Rocket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, CalendarDays, FileText, Rocket } from "lucide-react";
 import styles from "./JanicHero.module.css";
 
 interface StatItem {
@@ -16,9 +16,8 @@ interface StatItem {
 
 const stats: StatItem[] = [
   { value: 2021, suffix: "", label: "Founded", icon: CalendarDays },
-  { value: 18, suffix: "+", label: "Projects", icon: FileText },
-  { value: 6, suffix: "", label: "Functions", icon: Layers },
-  { value: 12, suffix: "", label: "Hubs", icon: Building2 },
+  { value: 18, suffix: "", label: "Projects", icon: FileText },
+  { value: 2, suffix: "", label: "Hubs", icon: Building2 },
 ];
 
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
@@ -56,6 +55,7 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 }
 
 interface JanicHeroProps {
+  projectsCount?: number;
   title: string;
   subtitle: string;
   image: string;
@@ -63,7 +63,10 @@ interface JanicHeroProps {
   badgeLabel: string;
 }
 
-export function JanicHero({ title, subtitle, image, badgeValue, badgeLabel }: JanicHeroProps) {
+export function JanicHero({ title, subtitle, image, badgeValue, badgeLabel, projectsCount }: JanicHeroProps) {
+  const heroStats = projectsCount === undefined
+    ? stats
+    : stats.map((item) => (item.label === "Projects" ? { ...item, value: projectsCount, suffix: "" } : item));
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const elements = sectionRef.current?.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -122,7 +125,7 @@ export function JanicHero({ title, subtitle, image, badgeValue, badgeLabel }: Ja
         </div>
         <div data-reveal className={styles.statsEntrance}>
           <dl className={styles.stats}>
-            {stats.map(({ value, suffix, label, icon: Icon, href }) => {
+            {heroStats.map(({ value, suffix, label, icon: Icon, href }) => {
               const inner = (
                 <>
                   <span className={styles.statIcon}><Icon size={29} strokeWidth={1.8} aria-hidden="true" /></span>

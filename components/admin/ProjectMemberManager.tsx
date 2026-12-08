@@ -381,11 +381,7 @@ export function ProjectMemberManager({
       {/* Members Grid (9 items per page) */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {paginatedMembers.map((member) => {
-          const hasSocials =
-            Boolean(member.facebook) ||
-            Boolean(member.github) ||
-            Boolean(member.email) ||
-            Boolean(member.linkedin);
+          const hasSocials = Boolean(member.email);
 
           return (
             <div
@@ -469,46 +465,6 @@ export function ProjectMemberManager({
               <div className="mt-4 pt-3.5 border-t border-border flex items-center justify-between gap-2">
                 {/* 4 Social Media Icons with active/sample states */}
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  {/* Facebook */}
-                  {member.facebook ? (
-                    <a
-                      href={member.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#1877F2] hover:bg-blue-100 transition shadow-2xs"
-                      title={`Facebook: ${member.facebook}`}
-                    >
-                      <FacebookIcon className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <span
-                      className="p-1.5 rounded-lg bg-muted text-muted-foreground/35 cursor-not-allowed opacity-35"
-                      title="Facebook (Not added)"
-                    >
-                      <FacebookIcon className="w-3.5 h-3.5" />
-                    </span>
-                  )}
-
-                  {/* GitHub */}
-                  {member.github ? (
-                    <a
-                      href={member.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg bg-muted text-foreground hover:bg-slate-200 dark:hover:bg-slate-800 transition shadow-2xs"
-                      title={`GitHub: ${member.github}`}
-                    >
-                      <GitHubIcon className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <span
-                      className="p-1.5 rounded-lg bg-muted text-muted-foreground/35 cursor-not-allowed opacity-35"
-                      title="GitHub (Not added)"
-                    >
-                      <GitHubIcon className="w-3.5 h-3.5" />
-                    </span>
-                  )}
-
                   {/* Gmail */}
                   {member.email ? (
                     <a
@@ -527,25 +483,6 @@ export function ProjectMemberManager({
                     </span>
                   )}
 
-                  {/* LinkedIn */}
-                  {member.linkedin ? (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0A66C2] hover:bg-blue-100 transition shadow-2xs"
-                      title={`LinkedIn: ${member.linkedin}`}
-                    >
-                      <LinkedInIcon className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <span
-                      className="p-1.5 rounded-lg bg-muted text-muted-foreground/35 cursor-not-allowed opacity-35"
-                      title="LinkedIn (Not added)"
-                    >
-                      <LinkedInIcon className="w-3.5 h-3.5" />
-                    </span>
-                  )}
                 </div>
 
                 {/* Edit / Delete Buttons */}
@@ -863,36 +800,6 @@ export function ProjectMemberManager({
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                    {/* 1. Facebook */}
-                    <div>
-                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground mb-1">
-                        <FacebookIcon className="w-3.5 h-3.5 text-[#1877F2]" />
-                        <span>Facebook Profile URL</span>
-                      </label>
-                      <input
-                        type="url"
-                        value={formData.facebook}
-                        onChange={(e) => setFormData({ ...formData, facebook: e.target.value })}
-                        placeholder="https://facebook.com/username"
-                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs focus:outline-none focus:ring-2 focus:ring-[#0875D1]"
-                      />
-                    </div>
-
-                    {/* 2. GitHub */}
-                    <div>
-                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground mb-1">
-                        <GitHubIcon className="w-3.5 h-3.5 text-foreground" />
-                        <span>GitHub Profile URL</span>
-                      </label>
-                      <input
-                        type="url"
-                        value={formData.github}
-                        onChange={(e) => setFormData({ ...formData, github: e.target.value })}
-                        placeholder="https://github.com/username"
-                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs focus:outline-none focus:ring-2 focus:ring-[#0875D1]"
-                      />
-                    </div>
-
                     {/* 3. Gmail / Email */}
                     <div>
                       <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground mb-1">
@@ -908,20 +815,6 @@ export function ProjectMemberManager({
                       />
                     </div>
 
-                    {/* 4. LinkedIn */}
-                    <div>
-                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground mb-1">
-                        <LinkedInIcon className="w-3.5 h-3.5 text-[#0A66C2]" />
-                        <span>LinkedIn Profile URL</span>
-                      </label>
-                      <input
-                        type="url"
-                        value={formData.linkedin}
-                        onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
-                        placeholder="https://linkedin.com/in/username"
-                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs focus:outline-none focus:ring-2 focus:ring-[#0875D1]"
-                      />
-                    </div>
                   </div>
                 </div>
 

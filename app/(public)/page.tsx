@@ -37,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-slate-950 overflow-x-clip">
-      <JanicHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} badgeValue={heroBadgeValue} badgeLabel={heroBadgeLabel} projectsCount={projectsCount} />
+      <JanicHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} badgeValue={projectsCount !== undefined ? String(projectsCount) : heroBadgeValue} badgeLabel={heroBadgeLabel} projectsCount={projectsCount} />
       <JanicAbout />
 
       <JanicFunctions />

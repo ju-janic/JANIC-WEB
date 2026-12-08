@@ -274,6 +274,12 @@ export function InternshipManager({
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex justify-end gap-1">
+                        <a
+                          href={`/admin/internships/${i.id}/certificates`}
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0875D1] hover:bg-sky-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                        >
+                          Certificates
+                        </a>
                         <button
                           type="button"
                           onClick={() => openEdit(i)}

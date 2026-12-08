@@ -1064,6 +1064,9 @@ model Internship {
   createdAt    DateTime                @default(now())
   updatedAt    DateTime                @updatedAt
   applications InternshipApplication[]
+  startDate    DateTime?
+  endDate      DateTime?
+  participants InternshipParticipant[]
 
   @@index([isActive, order])
 }
@@ -1088,4 +1091,24 @@ model InternshipApplication {
 
   @@index([internshipId])
   @@index([status, createdAt])
+}
+
+model InternshipParticipant {
+  id              String     @id @default(cuid())
+  internshipId    String
+  internship      Internship @relation(fields: [internshipId], references: [id], onDelete: Restrict)
+  projectMemberId String?
+  projectId       String?
+  fullName        String
+  role            String?
+  projectTitle    String?
+  category        String?
+  certificateCode String     @unique
+  status          String     @default("ISSUED")
+  issuedAt        DateTime   @default(now())
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@unique([internshipId, projectMemberId])
+  @@index([internshipId])
 }

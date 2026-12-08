@@ -366,9 +366,44 @@ export default async function ProjectDetailPage({
                       <p className="relative text-xs text-slate-300">
                         {projectTeam.length === 1 ? "engineer" : "engineers"} built this project
                       </p>
-                      <p className="relative text-sm text-slate-200 leading-relaxed font-medium pt-1">
-                        {project.teamMembers}
-                      </p>
+                      <ol className="relative space-y-3 pt-2">
+                        {(() => {
+                          const raw = String(project.teamMembers || "");
+                          const parts: string[] = [];
+                          let depth = 0;
+                          let cur = "";
+                          for (const ch of raw) {
+                            if (ch === "(") depth++;
+                            if (ch === ")") depth = Math.max(0, depth - 1);
+                            if ((ch === "," || ch === ";" || ch === "\n") && depth === 0) {
+                              parts.push(cur);
+                              cur = "";
+                            } else {
+                              cur += ch;
+                            }
+                          }
+                          parts.push(cur);
+                          return parts
+                            .map((x) => x.trim())
+                            .filter(Boolean)
+                            .map((x) => {
+                              const m = x.match(/^(.*?)\s*\((.*)\)\s*$/);
+                              return m ? { name: m[1].trim(), role: m[2].trim() } : { name: x, role: "" };
+                            });
+                        })().map((member, i) => (
+                          <li key={i} className="flex items-start gap-3">
+                            <span className="grid place-items-center shrink-0 w-6 h-6 rounded-full bg-[#0075ff]/30 text-[#80c2ff] text-xs font-bold">
+                              {i + 1}
+                            </span>
+                            <span className="text-sm leading-snug">
+                              <span className="block font-bold text-white">{member.name}</span>
+                              {member.role && (
+                                <span className="block text-xs text-slate-300 mt-0.5">{member.role}</span>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
                       <p className="relative text-[11px] text-slate-400 pt-1">
                         Faculty of Computer Science & IT, Jazeera University
                       </p>

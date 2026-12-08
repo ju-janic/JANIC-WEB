@@ -141,7 +141,10 @@ function drawPanel(page: PDFPage) {
   }
 }
 
-export async function buildCertificatePdf(p: ParticipantWithInternship): Promise<Uint8Array> {
+export async function buildCertificatePdf(
+  p: ParticipantWithInternship,
+  summary?: string | null
+): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle(`Certificate - ${clean(p.fullName)}`);
@@ -205,11 +208,28 @@ export async function buildCertificatePdf(p: ParticipantWithInternship): Promise
     y -= 13;
   }
   if (p.projectTitle) {
-    const projectText = `Project: ${p.projectTitle}${p.category ? ` (${p.category})` : ""}`;
-    y -= 3;
-    for (const line of wrap(projectText, mont600, 9.5, 430)) {
+    y -= 4;
+    for (const line of wrap(`Project: ${p.projectTitle}`, mont600, 9.5, 430)) {
       centered(page, line, CX, y, mont600, 9.5, INK);
       y -= 13;
+    }
+    if (p.category) {
+      centered(page, `Category: ${p.category}`, CX, y, mont600, 8.5, BLUE);
+      y -= 13;
+    }
+    if (summary && summary.trim()) {
+      let about = clean(summary).replace(/\s+/g, " ").trim();
+      if (about.length > 240) {
+        const cut = about.slice(0, 240);
+        const sp = cut.lastIndexOf(" ");
+        about = (sp > 120 ? cut.slice(0, sp) : cut).replace(/[,.;:\s]+$/, "") + "...";
+      }
+      y -= 2;
+      for (const line of wrap(about, mont500, 8.5, 430).slice(0, 3)) {
+        if (y < 122) break;
+        centered(page, line, CX, y, mont500, 8.5, GRAY);
+        y -= 11.5;
+      }
     }
   }
 

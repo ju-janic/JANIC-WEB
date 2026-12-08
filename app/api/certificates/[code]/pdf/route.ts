@@ -16,7 +16,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cod
     if (!participant || participant.status !== "ISSUED") {
       return NextResponse.json({ success: false, error: "Certificate not found" }, { status: 404 });
     }
-    const bytes = await buildCertificatePdf(participant);
+    const project = participant.projectId
+      ? await prisma.project.findUnique({ where: { id: participant.projectId }, select: { summary: true } })
+      : null;
+    const bytes = await buildCertificatePdf(participant, project?.summary);
     return new Response(bytes as unknown as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",

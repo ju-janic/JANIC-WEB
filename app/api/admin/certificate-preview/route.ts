@@ -30,7 +30,10 @@ export async function GET() {
     },
   } as unknown as ParticipantWithInternship;
 
-  const bytes = await buildCertificatePdf(sample);
+  const bytes = await buildCertificatePdf(
+    sample,
+    "An autonomous floor-cleaning robot that detects obstacles and cleans classrooms and offices without human supervision, built by students with Arduino sensors and motors."
+  );
   return new Response(bytes as unknown as BodyInit, {
     headers: {
       "Content-Type": "application/pdf",

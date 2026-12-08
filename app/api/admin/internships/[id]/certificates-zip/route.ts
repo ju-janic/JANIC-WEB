@@ -25,9 +25,16 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
       return NextResponse.json({ success: false, error: "No certificates to download" }, { status: 404 });
     }
 
+    const projectIds = Array.from(new Set(list.map((x) => x.projectId).filter(Boolean) as string[]));
+    const projects = await prisma.project.findMany({
+      where: { id: { in: projectIds } },
+      select: { id: true, summary: true },
+    });
+    const summaries = new Map(projects.map((x) => [x.id, x.summary]));
+
     const zip = new JSZip();
     for (const p of list) {
-      const bytes = await buildCertificatePdf(p);
+      const bytes = await buildCertificatePdf(p, p.projectId ? summaries.get(p.projectId) : null);
       zip.file(`${safeName(p.fullName)}-${p.certificateCode}.pdf`, bytes);
     }
     const out = await zip.generateAsync({ type: "uint8array" });

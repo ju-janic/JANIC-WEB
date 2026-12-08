@@ -11,6 +11,8 @@ import {
   Building2,
   ArrowRight,
   CheckCircle2,
+  GraduationCap,
+  Users,
 } from "lucide-react";
 
 export const metadata = {
@@ -33,6 +35,60 @@ async function loadInternships() {
   }
 }
 
+
+const fmtDate = (d: Date | null) =>
+  d
+    ? new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+    : null;
+
+async function loadCompleted() {
+  try {
+    const list = await prisma.internship.findMany({
+      where: { isCompleted: true },
+      orderBy: [{ endDate: "desc" }, { createdAt: "desc" }],
+      include: {
+        participants: {
+          where: { status: "ISSUED" },
+          orderBy: [{ category: "asc" }, { projectTitle: "asc" }, { fullName: "asc" }],
+          select: { id: true, fullName: true, category: true, projectTitle: true },
+        },
+      },
+    });
+
+    return list
+      .filter((i) => i.participants.length > 0)
+      .map((i) => {
+        const cats = new Map<string, Map<string, string[]>>();
+        for (const p of i.participants) {
+          const c = p.category || "Other";
+          const t = p.projectTitle || "Project";
+          if (!cats.has(c)) cats.set(c, new Map());
+          const projects = cats.get(c)!;
+          if (!projects.has(t)) projects.set(t, []);
+          projects.get(t)!.push(p.fullName);
+        }
+        return {
+          id: i.id,
+          title: i.title,
+          organization: i.organization,
+          description: i.description,
+          startDate: i.startDate,
+          endDate: i.endDate,
+          total: i.participants.length,
+          projectCount: new Set(i.participants.map((p) => p.projectTitle)).size,
+          categories: Array.from(cats, ([name, projects]) => ({
+            name,
+            projects: Array.from(projects, ([title, students]) => ({ title, students })),
+            count: Array.from(projects.values()).reduce((a, s) => a + s.length, 0),
+          })),
+        };
+      });
+  } catch (err) {
+    console.error("Error loading completed internships:", err);
+    return [];
+  }
+}
+
 export default async function InternshipsPage({
   searchParams,
 }: {
@@ -40,6 +96,7 @@ export default async function InternshipsPage({
 }) {
   const { apply } = await searchParams;
   const internships = await loadInternships();
+  const completed = await loadCompleted();
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -152,6 +209,94 @@ export default async function InternshipsPage({
           </div>
         )}
       </section>
+
+      {completed.length > 0 && (
+        <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+          <div className="mb-8 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="text-2xl font-bold text-[#0B3B82] dark:text-sky-400">Completed Programmes</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Internship programmes completed by JANIC student innovators, with the projects they built.
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {completed.map((c) => (
+              <article
+                key={c.id}
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm"
+              >
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-full">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Completed
+                  </span>
+                  {(fmtDate(c.startDate) || fmtDate(c.endDate)) && (
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {[fmtDate(c.startDate), fmtDate(c.endDate)].filter(Boolean).join(" - ")}
+                    </span>
+                  )}
+                  <span className="text-[11px] text-slate-400">• {c.organization}</span>
+                </div>
+
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">{c.title}</h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                  {c.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {[
+                    { icon: Users, label: "Students", value: c.total },
+                    { icon: Briefcase, label: "Projects", value: c.projectCount },
+                    { icon: GraduationCap, label: "Categories", value: c.categories.length },
+                  ].map((s) => (
+                    <div
+                      key={s.label}
+                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-[#0B3B82] dark:text-sky-300"
+                    >
+                      <s.icon className="w-4 h-4" />
+                      <span className="text-lg font-extrabold">{s.value}</span>
+                      <span className="text-xs font-semibold opacity-80">{s.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  {c.categories.map((cat) => (
+                    <details
+                      key={cat.name}
+                      className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                        <span className="font-bold text-slate-900 dark:text-white">{cat.name}</span>
+                        <span className="flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          {cat.projects.length} {cat.projects.length === 1 ? "project" : "projects"} • {cat.count}{" "}
+                          {cat.count === 1 ? "student" : "students"}
+                          <span className="transition-transform group-open:rotate-90">›</span>
+                        </span>
+                      </summary>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 px-4 pb-4">
+                        {cat.projects.map((pr) => (
+                          <div
+                            key={pr.title}
+                            className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4"
+                          >
+                            <p className="text-sm font-bold text-[#0B3B82] dark:text-sky-400">{pr.title}</p>
+                            <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                              {pr.students.map((n) => (
+                                <li key={n}>{n}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section id="apply" className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full scroll-mt-24">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-10 shadow-sm">

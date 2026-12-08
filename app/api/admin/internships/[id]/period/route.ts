@@ -6,6 +6,7 @@ import { requireAdminApi } from "@/lib/auth/admin-only";
 const schema = z.object({
   startDate: z.string().nullable().optional(),
   endDate: z.string().nullable().optional(),
+  isCompleted: z.boolean().optional(),
 });
 
 const toDate = (v?: string | null) => (v ? new Date(`${v}T00:00:00.000Z`) : null);
@@ -21,10 +22,11 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       return NextResponse.json({ success: false, error: "Invalid input" }, { status: 400 });
     }
 
-    const data: { startDate?: Date | null; endDate?: Date | null } = {};
+    const data: { startDate?: Date | null; endDate?: Date | null; isCompleted?: boolean } = {};
     if (parsed.data.startDate !== undefined) data.startDate = toDate(parsed.data.startDate);
     if (parsed.data.endDate !== undefined) data.endDate = toDate(parsed.data.endDate);
-    for (const d of Object.values(data)) {
+    if (parsed.data.isCompleted !== undefined) data.isCompleted = parsed.data.isCompleted;
+    for (const d of [data.startDate, data.endDate]) {
       if (d && isNaN(d.getTime())) {
         return NextResponse.json({ success: false, error: "Invalid date" }, { status: 400 });
       }

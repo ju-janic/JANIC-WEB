@@ -1067,6 +1067,7 @@ model Internship {
   startDate    DateTime?
   endDate      DateTime?
   participants InternshipParticipant[]
+  isCompleted  Boolean                 @default(false)
 
   @@index([isActive, order])
 }

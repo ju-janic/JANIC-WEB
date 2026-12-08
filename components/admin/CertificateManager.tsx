@@ -14,7 +14,7 @@ interface Participant {
 }
 
 interface Props {
-  internship: { id: string; title: string; startDate: string; endDate: string };
+  internship: { id: string; title: string; startDate: string; endDate: string; isCompleted: boolean };
   participants: Participant[];
   categories: { name: string; count: number }[];
 }
@@ -30,6 +30,7 @@ export function CertificateManager({ internship, participants: initial, categori
   const [participants, setParticipants] = useState(initial);
   const [start, setStart] = useState(internship.startDate);
   const [end, setEnd] = useState(internship.endDate);
+  const [completed, setCompleted] = useState(internship.isCompleted);
   const [periodMsg, setPeriodMsg] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [importing, setImporting] = useState(false);
@@ -43,7 +44,7 @@ export function CertificateManager({ internship, participants: initial, categori
     const res = await fetch(`${base}/period`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ startDate: start || null, endDate: end || null }),
+      body: JSON.stringify({ startDate: start || null, endDate: end || null, isCompleted: completed }),
     });
     const data = await res.json().catch(() => ({}));
     setPeriodMsg(res.ok && data.success ? "Saved" : data.error || "Failed to save");
@@ -150,6 +151,15 @@ export function CertificateManager({ internship, participants: initial, categori
               <input type="date" className={inputClass + " w-full"} value={end} onChange={(e) => setEnd(e.target.value)} />
             </div>
           </div>
+          <label className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={completed}
+              onChange={(e) => setCompleted(e.target.checked)}
+              className="w-4 h-4"
+            />
+            Show on the public Internships page as a completed programme
+          </label>
           <div className="mt-3 flex items-center gap-3">
             <button
               type="button"

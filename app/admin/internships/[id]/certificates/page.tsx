@@ -47,6 +47,7 @@ export default async function InternshipCertificatesPage({
         title: internship.title,
         startDate: internship.startDate ? internship.startDate.toISOString().slice(0, 10) : "",
         endDate: internship.endDate ? internship.endDate.toISOString().slice(0, 10) : "",
+        isCompleted: internship.isCompleted,
       }}
       participants={participants.map((p) => ({
         id: p.id,

@@ -371,7 +371,7 @@ export default async function ProjectDetailPage({
                               const m = x.match(/^(.*?)\s*\((.*)\)\s*$/);
                               return m ? { name: m[1].trim(), role: m[2].trim() } : { name: x, role: "" };
                             });
-                        })().map((member, i) => (
+                        })().sort((a, b) => Number(/lead/i.test(b.role)) - Number(/lead/i.test(a.role))).map((member, i) => (
                           <li key={i} className="flex items-start gap-3">
                             <span className="grid place-items-center shrink-0 w-6 h-6 rounded-full bg-[#0075ff]/30 text-[#80c2ff] text-xs font-bold">
                               {i + 1}

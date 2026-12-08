@@ -62,8 +62,7 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const techList = project.technology.split(",").map((t) => t.trim());
-
+  
   // Resolve rich student members for this project
   const rawMembers = ((project as any).members || []) as any[];
   let projectTeam: ProjectTeamGridMember[] = [];
@@ -332,24 +331,6 @@ export default async function ProjectDetailPage({
             <aside className="lg:col-span-4 min-w-0">
               <div className="space-y-5">
                 {/* Technology Stack */}
-                <ScrollReveal animation="fade-up" duration={750}>
-                  <div className="p-6 rounded-[20px] bg-[#f0f6fe] dark:bg-[#0f1e35] space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[#6b7fa6] dark:text-slate-400">
-                      <Cpu className="w-4 h-4 text-[#0075ff] dark:text-[#80c2ff]" />
-                      Technologies Used
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {techList.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#152e4f] text-[#0075ff] dark:text-[#80c2ff] font-semibold text-xs shadow-[0_4px_12px_rgb(46_114_187/8%)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </ScrollReveal>
 
                 {/* Student Team */}
                 {projectTeam.length > 0 && (

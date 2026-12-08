@@ -24,7 +24,7 @@ const projectSchema = z.object({
   summary: z.string().min(10, "Summary must be at least 10 characters"),
   problem: z.string().min(10, "Problem description is required"),
   solution: z.string().min(10, "Solution description is required"),
-  technology: z.string().min(2, "Technologies are required"),
+  technology: z.string().default(""),
   innovation: z.string().optional().nullable(),
   outcomes: z.string().optional().nullable(),
   status: z.nativeEnum(ContentStatus).default(ContentStatus.DRAFT),

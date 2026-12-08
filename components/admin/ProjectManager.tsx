@@ -549,10 +549,6 @@ export function ProjectManager({
         setFormError("Solution description is required");
         return;
       }
-      if (!projectDetails.technology.trim()) {
-        setFormError("Technologies used are required");
-        return;
-      }
       setCurrentStep(2);
     } else if (currentStep === 2) {
       setCurrentStep(3);
@@ -1502,23 +1498,6 @@ export function ProjectManager({
                       />
                     </div>
 
-                    {/* Technologies Used */}
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                        Technologies Used *
-                      </label>
-                      <input
-                        type="text"
-                        value={projectDetails.technology}
-                        onChange={(e) => setProjectDetails({ ...projectDetails, technology: e.target.value })}
-                        placeholder="e.g. Next.js, Arduino, Python, FastApi, IoT Sensors"
-                        className="w-full px-3.5 py-2.5 bg-slate-50/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0875D1] dark:focus:ring-sky-500"
-                        required
-                      />
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                        Comma-separated tech badges shown on the public showcase page.
-                      </p>
-                    </div>
                   </div>
                 )}
 
@@ -1800,180 +1779,6 @@ export function ProjectManager({
                             />
                           </div>
 
-                          {/* Social handles */}
-                          <div className="flex items-center justify-between gap-2 pt-1">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                              Social links
-                            </p>
-                            <p className="text-[10px] text-slate-400">
-                              Turn off any field you do not need
-                            </p>
-                          </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            {/* GitHub */}
-                            <div>
-                              <div className="flex items-center justify-between mb-0.5">
-                                <label className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                                  <GitHubIcon className="w-3 h-3" />
-                                  GitHub
-                                </label>
-                                <button
-                                  type="button"
-                                  onClick={() => handleMemberActiveToggle(index, "github")}
-                                  aria-label="Toggle GitHub field"
-                                  aria-pressed={isMemberFieldActive(member, "github")}
-                                  title={
-                                    isMemberFieldActive(member, "github")
-                                      ? "Hide GitHub field"
-                                      : "Show GitHub field"
-                                  }
-                                  className={cn(
-                                    "relative inline-flex h-3.5 w-7 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                                    isMemberFieldActive(member, "github") ? "bg-[#0875D1]" : "bg-slate-200 dark:bg-slate-700"
-                                  )}
-                                >
-                                  <span
-                                    className={cn(
-                                      "pointer-events-none inline-block h-2.5 w-2.5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                                      isMemberFieldActive(member, "github") ? "translate-x-3.5" : "translate-x-0"
-                                    )}
-                                  />
-                                </button>
-                              </div>
-                              {isMemberFieldActive(member, "github") && (
-                                <input
-                                  type="text"
-                                  value={member.github || ""}
-                                  onChange={(e) => handleMemberChange(index, "github", e.target.value)}
-                                  placeholder="username / url"
-                                  className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
-                                />
-                              )}
-                            </div>
-
-                            {/* LinkedIn */}
-                            <div>
-                              <div className="flex items-center justify-between mb-0.5">
-                                <label className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                                  <LinkedInIcon className="w-3 h-3" />
-                                  LinkedIn
-                                </label>
-                                <button
-                                  type="button"
-                                  onClick={() => handleMemberActiveToggle(index, "linkedin")}
-                                  aria-label="Toggle LinkedIn field"
-                                  aria-pressed={isMemberFieldActive(member, "linkedin")}
-                                  title={
-                                    isMemberFieldActive(member, "linkedin")
-                                      ? "Hide LinkedIn field"
-                                      : "Show LinkedIn field"
-                                  }
-                                  className={cn(
-                                    "relative inline-flex h-3.5 w-7 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                                    isMemberFieldActive(member, "linkedin") ? "bg-[#0875D1]" : "bg-slate-200 dark:bg-slate-700"
-                                  )}
-                                >
-                                  <span
-                                    className={cn(
-                                      "pointer-events-none inline-block h-2.5 w-2.5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                                      isMemberFieldActive(member, "linkedin") ? "translate-x-3.5" : "translate-x-0"
-                                    )}
-                                  />
-                                </button>
-                              </div>
-                              {isMemberFieldActive(member, "linkedin") && (
-                                <input
-                                  type="text"
-                                  value={member.linkedin || ""}
-                                  onChange={(e) => handleMemberChange(index, "linkedin", e.target.value)}
-                                  placeholder="linkedin url"
-                                  className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
-                                />
-                              )}
-                            </div>
-
-                            {/* Email */}
-                            <div>
-                              <div className="flex items-center justify-between mb-0.5">
-                                <label className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                                  <Mail className="w-3 h-3" />
-                                  Email
-                                </label>
-                                <button
-                                  type="button"
-                                  onClick={() => handleMemberActiveToggle(index, "email")}
-                                  aria-label="Toggle Email field"
-                                  aria-pressed={isMemberFieldActive(member, "email")}
-                                  title={
-                                    isMemberFieldActive(member, "email")
-                                      ? "Hide Email field"
-                                      : "Show Email field"
-                                  }
-                                  className={cn(
-                                    "relative inline-flex h-3.5 w-7 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                                    isMemberFieldActive(member, "email") ? "bg-[#0875D1]" : "bg-slate-200 dark:bg-slate-700"
-                                  )}
-                                >
-                                  <span
-                                    className={cn(
-                                      "pointer-events-none inline-block h-2.5 w-2.5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                                      isMemberFieldActive(member, "email") ? "translate-x-3.5" : "translate-x-0"
-                                    )}
-                                  />
-                                </button>
-                              </div>
-                              {isMemberFieldActive(member, "email") && (
-                                <input
-                                  type="email"
-                                  value={member.email || ""}
-                                  onChange={(e) => handleMemberChange(index, "email", e.target.value)}
-                                  placeholder="student@janic.edu"
-                                  className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
-                                />
-                              )}
-                            </div>
-
-                            {/* Facebook */}
-                            <div>
-                              <div className="flex items-center justify-between mb-0.5">
-                                <label className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                                  <FacebookIcon className="w-3 h-3" />
-                                  Facebook
-                                </label>
-                                <button
-                                  type="button"
-                                  onClick={() => handleMemberActiveToggle(index, "facebook")}
-                                  aria-label="Toggle Facebook field"
-                                  aria-pressed={isMemberFieldActive(member, "facebook")}
-                                  title={
-                                    isMemberFieldActive(member, "facebook")
-                                      ? "Hide Facebook field"
-                                      : "Show Facebook field"
-                                  }
-                                  className={cn(
-                                    "relative inline-flex h-3.5 w-7 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                                    isMemberFieldActive(member, "facebook") ? "bg-[#0875D1]" : "bg-slate-200 dark:bg-slate-700"
-                                  )}
-                                >
-                                  <span
-                                    className={cn(
-                                      "pointer-events-none inline-block h-2.5 w-2.5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-                                      isMemberFieldActive(member, "facebook") ? "translate-x-3.5" : "translate-x-0"
-                                    )}
-                                  />
-                                </button>
-                              </div>
-                              {isMemberFieldActive(member, "facebook") && (
-                                <input
-                                  type="text"
-                                  value={member.facebook || ""}
-                                  onChange={(e) => handleMemberChange(index, "facebook", e.target.value)}
-                                  placeholder="facebook profile"
-                                  className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-[11px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
-                                />
-                              )}
-                            </div>
-                          </div>
                         </div>
                       ))}
                     </div>
@@ -2030,7 +1835,7 @@ export function ProjectManager({
                             <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
                               {projectDetails.category}
                             </span>
-                            {projectDetails.technology.split(",").slice(0, 3).map((t, i) => (
+                            {projectDetails.technology.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 3).map((t, i) => (
                               <span
                                 key={i}
                                 className="text-[10px] px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-medium"

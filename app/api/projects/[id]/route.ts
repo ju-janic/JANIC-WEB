@@ -25,7 +25,7 @@ const projectUpdateSchema = z.object({
   summary: z.string().min(10).optional(),
   problem: z.string().min(10).optional(),
   solution: z.string().min(10).optional(),
-  technology: z.string().min(2).optional(),
+  technology: z.string().optional(),
   innovation: z.string().optional().nullable(),
   outcomes: z.string().optional().nullable(),
   status: z.nativeEnum(ContentStatus).optional(),

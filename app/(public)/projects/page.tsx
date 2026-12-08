@@ -175,21 +175,7 @@ export default async function ProjectsPage({
                         {project.summary}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5 mt-4">
-                        {project.technology
-                          .split(",")
-                          .slice(0, 3)
-                          .map((tech, i) => (
-                            <span
-                              key={i}
-                              className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#e7f3ff] dark:bg-[#152e4f] text-[#0075ff] dark:text-[#80c2ff]"
-                            >
-                              {tech.trim()}
-                            </span>
-                          ))}
-                      </div>
-
-                      <div className="mt-auto pt-5">
+                                            <div className="mt-auto pt-5">
                         <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#e2edf8] dark:border-[#273b56]">
                           <span className="text-sm font-bold text-[#08245C] dark:text-slate-100 group-hover:text-[#0075ff] dark:group-hover:text-[#80c2ff] transition-colors">
                             View Solution

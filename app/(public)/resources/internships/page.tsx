@@ -243,6 +243,13 @@ export default async function InternshipsPage({
                   {c.description}
                 </p>
 
+                <Link
+                  href={`/resources/internships?apply=${c.id}#apply`}
+                  className="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0075ff] hover:bg-[#0064dd] text-white text-sm font-bold shadow-md shadow-blue-500/20 transition-colors"
+                >
+                  Apply Now <ArrowRight className="w-4 h-4" />
+                </Link>
+
                 <div className="mt-5 flex flex-wrap gap-3">
                   {[
                     { icon: Users, label: "Students", value: c.total },
@@ -308,11 +315,12 @@ export default async function InternshipsPage({
           </p>
           <InternshipApplicationForm
             key={apply || "general"}
-            internships={internships.map((i) => ({
-              id: i.id,
-              title: i.title,
-              organization: i.organization,
-            }))}
+            internships={[
+              ...internships.map((i) => ({ id: i.id, title: i.title, organization: i.organization })),
+              ...completed
+                .filter((c) => !internships.some((i) => i.id === c.id))
+                .map((c) => ({ id: c.id, title: c.title, organization: c.organization })),
+            ]}
             defaultInternshipId={apply}
           />
         </div>

@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
 
     if (data.internshipId) {
       const internship = await prisma.internship.findFirst({
-        where: { id: data.internshipId, isActive: true },
+        where: { id: data.internshipId, OR: [{ isActive: true }, { isCompleted: true }] },
         select: { id: true },
       });
       if (!internship) {

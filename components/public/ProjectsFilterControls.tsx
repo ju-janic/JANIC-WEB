@@ -88,6 +88,7 @@ export function ProjectsFilterControls({
 
   const years = [
     { id: "all", label: "All Years" },
+    { id: "2022", label: "2022" },
     { id: "2026", label: "2026", isCurrent: true },
     { id: "2027", label: "2027" },
     { id: "2028", label: "2028" },

@@ -869,6 +869,7 @@ export function ProjectManager({
                 title="Filter by Year / Cohort"
               >
                 <option value="all">All Cohorts / Years</option>
+                <option value="2022">Cohort 2022 (Completed)</option>
                 <option value="2026">Cohort 2026 (Active)</option>
                 <option value="2027">Cohort 2027 (Upcoming)</option>
                 <option value="2028">Cohort 2028 (Upcoming)</option>

@@ -360,6 +360,7 @@ export function ProjectMemberManager({
               className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0875D1]"
             >
               <option value="all">All Cohort Years</option>
+              <option value="2022">Cohort 2022 (Completed)</option>
               <option value="2026">Cohort 2026 (Current)</option>
               <option value="2027">Cohort 2027 (Upcoming)</option>
               <option value="2028">Cohort 2028 (Upcoming)</option>
